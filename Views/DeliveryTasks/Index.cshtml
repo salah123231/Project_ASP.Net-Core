@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Soqia_Application.Models.DeliveryTask>
+
+@{
+    ViewData["Title"] = "Delivery Tasks";
+}
+
+<h1>Delivery Tasks</h1>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Create New</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Driver</th>
+            <th>Delivery Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Order?.Id</td>
+                <td>@task.Driver?.Name</td>
+                <td>@task.DeliveryDate.ToShortDateString()</td>
+                <td>@task.Status</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@task.Id">Details</a>
+                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@task.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@task.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

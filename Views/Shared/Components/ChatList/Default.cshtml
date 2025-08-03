@@ -1,0 +1,11 @@
+﻿@model List<string>
+
+@foreach (var driver in Model)
+{
+    <a class="dropdown-item" asp-controller="Chat" asp-action="Index" asp-route-username="@driver">
+        <i class="bi bi-person-circle"></i> @driver
+    </a>
+}
+
+
+

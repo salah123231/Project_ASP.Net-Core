@@ -1,0 +1,628 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container py-5">
+
+    <div id="dashboardCards" class="row g-4 mt-4 justify-content-center">
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-primary position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="card-title text-center">Customers</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Manage customer data related to water distribution intelligently and flexibly.
+                    </p>
+                    <a asp-controller="Customers" asp-action="Index" class="btn btn-outline-custom-primary mt-auto shadow-sm">
+                        View Customers
+                    </a>
+                </div>
+                <div class="bg-blur bg-primary-blur"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-success position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-success">
+                        <i class="bi bi-basket-fill"></i>
+                    </div>
+                    <h5 class="card-title text-center">Orders</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Track orders and delivery status with ease and precision.
+                    </p>
+                    <a asp-controller="Orders" asp-action="Index" class="btn btn-outline-custom-success mt-auto shadow-sm">
+                        View Orders
+                    </a>
+                </div>
+                <div class="bg-blur bg-success-blur"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-info position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-info">
+                        <i class="bi bi-droplet-fill"></i>
+                    </div>
+                    <h5 class="card-title text-center">Tanks</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Monitor tank locations and capacities with an easy and smooth interface.
+                    </p>
+                    <a asp-controller="Tanks" asp-action="Index" class="btn btn-outline-custom-info mt-auto shadow-sm">
+                        View Tanks
+                    </a>
+                </div>
+                <div class="bg-blur bg-info-blur"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-warning position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-warning">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <h5 class="card-title text-center">Areas</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Manage geographic areas with precision and clarity.
+                    </p>
+                    <a asp-controller="Areas" asp-action="Index" class="btn btn-outline-custom-warning mt-auto shadow-sm">
+                        View Areas
+                    </a>
+                </div>
+                <div class="bg-blur bg-warning-blur"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-danger position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-danger">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <h5 class="card-title text-center">Drivers</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Manage driver data and delivery tasks efficiently.
+                    </p>
+                    <a asp-controller="Drivers" asp-action="Index" class="btn btn-outline-custom-danger mt-auto shadow-sm">
+                        View Drivers
+                    </a>
+                </div>
+                <div class="bg-blur bg-danger-blur"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card shadow-lg h-100 border-custom-secondary position-relative overflow-hidden">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3 text-center text-custom-secondary">
+                        <i class="bi bi-truck-flatbed"></i>
+                    </div>
+                    <h5 class="card-title text-center">Delivery Tasks</h5>
+                    <p class="card-text flex-grow-1 text-center text-muted">
+                        Track and organize delivery tasks easily and effectively.
+                    </p>
+                    <a asp-controller="DeliveryTasks" asp-action="Index" class="btn btn-outline-custom-secondary mt-auto shadow-sm">
+                        View Tasks
+                    </a>
+                </div>
+                <div class="bg-blur bg-secondary-blur"></div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.js"></script>
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        color: #e0e6ed;
+        min-height: 100vh;
+    }
+
+    .hero-section {
+        padding: 3rem 1.5rem;
+        background: rgba(30, 30, 50, 0.85);
+        border-radius: 25px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4), 0 0 40px rgba(63, 81, 181, 0.3);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border: 3px solid #4a5568;
+        max-width: 900px;
+        margin: 0 auto 3rem auto;
+        backdrop-filter: blur(20px);
+    }
+
+    .hero-content {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .hero-section h1 {
+        font-weight: 900;
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        letter-spacing: 1.2px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 300% 300%;
+        animation: gradientShift 3s ease infinite;
+    }
+
+
+
+    {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    }
+
+    .hero-section p.lead {
+        font-size: 1.15rem;
+        color: #cbd5e0;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.5;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border: none;
+        color: white !important;
+        font-weight: 700;
+        padding: 0.75rem 2.5rem;
+        border-radius: 50px;
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 1.05rem;
+        text-transform: none;
+        display: inline-block;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #764ba2, #667eea);
+            box-shadow: 0 12px 30px rgba(118, 75, 162, 0.6);
+            transform: scale(1.07);
+        }
+
+    .card {
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+        background: rgba(45, 55, 72, 0.9);
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.07);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 15px 25px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            background: rgba(55, 65, 82, 0.95);
+        }
+
+        .card .card-body {
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+
+    .bg-blur {
+        position: absolute;
+        top: -30%;
+        left: -30%;
+        width: 160%;
+        height: 160%;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.2;
+        z-index: 1;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+    }
+
+    .card:hover .bg-blur {
+        opacity: 0.35;
+    }
+
+    .border-custom-primary {
+        border: 2px solid #4299e1;
+    }
+
+    .text-custom-primary {
+        color: #63b3ed !important;
+    }
+
+    .btn-outline-custom-primary {
+        background: linear-gradient(90deg, #3182ce 0%, #4299e1 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-primary:hover {
+            background: linear-gradient(90deg, #2c5282 0%, #3182ce 100%);
+            box-shadow: 0 6px 20px rgba(66, 153, 225, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-primary-blur {
+        background: #4299e1;
+    }
+
+    .border-custom-success {
+        border: 2px solid #48bb78;
+    }
+
+    .text-custom-success {
+        color: #68d391 !important;
+    }
+
+    .btn-outline-custom-success {
+        background: linear-gradient(90deg, #38a169 0%, #48bb78 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-success:hover {
+            background: linear-gradient(90deg, #2f855a 0%, #38a169 100%);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-success-blur {
+        background: #48bb78;
+    }
+
+    .border-custom-info {
+        border: 2px solid #4299e1;
+    }
+
+    .text-custom-info {
+        color: #63b3ed !important;
+    }
+
+    .btn-outline-custom-info {
+        background: linear-gradient(90deg, #0bc5ea 0%, #00d4ff 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(11, 197, 234, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-info:hover {
+            background: linear-gradient(90deg, #0987a0 0%, #0bc5ea 100%);
+            box-shadow: 0 6px 20px rgba(11, 197, 234, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-info-blur {
+        background: #0bc5ea;
+    }
+
+    .border-custom-warning {
+        border: 2px solid #ed8936;
+    }
+
+    .text-custom-warning {
+        color: #f6ad55 !important;
+    }
+
+    .btn-outline-custom-warning {
+        background: linear-gradient(90deg, #dd6b20 0%, #ed8936 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(237, 137, 54, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-warning:hover {
+            background: linear-gradient(90deg, #c05621 0%, #dd6b20 100%);
+            box-shadow: 0 6px 20px rgba(237, 137, 54, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-warning-blur {
+        background: #ed8936;
+    }
+
+    .border-custom-danger {
+        border: 2px solid #f56565;
+    }
+
+    .text-custom-danger {
+        color: #fc8181 !important;
+    }
+
+    .btn-outline-custom-danger {
+        background: linear-gradient(90deg, #e53e3e 0%, #f56565 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-danger:hover {
+            background: linear-gradient(90deg, #c53030 0%, #e53e3e 100%);
+            box-shadow: 0 6px 20px rgba(245, 101, 101, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-danger-blur {
+        background: #f56565;
+    }
+
+    .border-custom-secondary {
+        border: 2px solid #718096;
+    }
+
+    .text-custom-secondary {
+        color: #a0aec0 !important;
+    }
+
+    .btn-outline-custom-secondary {
+        background: linear-gradient(90deg, #4a5568 0%, #718096 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 4px 15px rgba(113, 128, 150, 0.3);
+        transition: all 0.3s ease;
+        padding: 0.6rem 1.8rem;
+    }
+
+        .btn-outline-custom-secondary:hover {
+            background: linear-gradient(90deg, #2d3748 0%, #4a5568 100%);
+            box-shadow: 0 6px 20px rgba(113, 128, 150, 0.5);
+            transform: translateY(-2px);
+        }
+
+    .bg-secondary-blur {
+        background: #718096;
+    }
+
+    .card-body i {
+        font-size: 3rem;
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .card:hover .card-body i {
+        transform: scale(1.4) rotate(15deg);
+        filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    .card-title {
+        font-weight: 800;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        text-align: center;
+        color: #e2e8f0;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+        color: #a0aec0;
+    }
+
+    .text-muted {
+        color: #a0aec0 !important;
+    }
+
+    .row.g-4 {
+        gap: 2.5rem;
+    }
+
+    /* إضافة تأثيرات الإضاءة */
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .card:hover::before {
+        opacity: 1;
+    }
+
+
+
+
+
+
+
+
+
+    /* إضافة هذا CSS إلى ملف custom-styles.css أو في قسم <style> */
+
+    /* تنسيق شريط التنقل العام */
+    .navbar {
+        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.95)) !important;
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        padding: 1rem 0;
+        position: relative;
+        z-index: 1050;
+    }
+
+    /* تنسيق عنوان المشروع */
+    .navbar-brand {
+        background: linear-gradient(135deg, rgba(45, 55, 72, 0.9), rgba(55, 65, 82, 0.9));
+        color: #e2e8f0 !important;
+        font-weight: 700;
+        font-size: 1.3rem;
+        padding: 0.8rem 1.5rem;
+        border-radius: 15px;
+        border: 2px solid rgba(102, 126, 234, 0.3);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        font-family: 'Cairo', sans-serif;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        /* تأثير الإضاءة عند التمرير */
+        .navbar-brand::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .navbar-brand:hover::before {
+            left: 100%;
+        }
+
+        .navbar-brand:hover {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+            border-color: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+    /* تنسيق زر القائمة */
+    .btn-outline-light {
+        background: rgba(45, 55, 72, 0.8);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        color: #e2e8f0 !important;
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-light:hover {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+            color: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+    /* تنسيق القائمة المنسدلة */
+    .custom-dropdown {
+        background: rgba(30, 30, 50, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        padding: 0.5rem 0;
+        z-index: 9999 !important;
+        position: relative;
+    }
+
+    .dropdown-item {
+        color: #e2e8f0 !important;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        margin: 0 0.5rem;
+    }
+
+        .dropdown-item:hover {
+            background: rgba(102, 126, 234, 0.2) !important;
+            color: #ffffff !important;
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-item:hover i {
+            transform: scale(1.2);
+        }
+
+    /* تأثيرات إضافية للألوان */
+    .text-primary {
+        color: #63b3ed !important;
+    }
+
+    .text-success {
+        color: #68d391 !important;
+    }
+
+    .text-warning {
+        color: #f6ad55 !important;
+    }
+
+    .text-info {
+        color: #63b3ed !important;
+    }
+
+    .text-danger {
+        color: #fc8181 !important;
+    }
+
+    .text-secondary {
+        color: #a0aec0 !important;
+    }
+
+
+
+    .navbar-brand {
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+        .navbar-brand:hover {
+            animation: none;
+        }
+</style>

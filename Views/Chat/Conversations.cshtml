@@ -1,0 +1,42 @@
+﻿@model List<string>
+@{
+    ViewData["Title"] = "Previous Conversations";
+}
+
+<div class="container my-4">
+    <h2 class="mb-4 text-center text-primary fw-bold">Previous Conversations</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center fs-5 shadow-sm" role="alert">
+            <i class="bi bi-chat-dots fs-1"></i><br />
+            No previous conversations yet.
+        </div>
+    }
+    else
+    {
+        <div class="list-group shadow rounded-4 overflow-hidden">
+            @foreach (var driver in Model)
+            {
+                <a href="@Url.Action("MessagesWithDriver", "Chat", new { driver = driver })"
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                   style="background: linear-gradient(135deg, #a8e063, #56ab2f); color: white; transition: background-color 0.3s ease;">
+                    <div>
+                        <i class="bi bi-person-circle fs-4 me-3"></i>
+                        <span class="fw-semibold fs-5">@driver</span>
+                    </div>
+                    <i class="bi bi-chevron-left fs-4"></i>
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .list-group-item:hover {
+        background: linear-gradient(135deg, #56ab2f, #a8e063);
+        color: white !important;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(86, 171, 47, 0.6);
+    }
+</style>

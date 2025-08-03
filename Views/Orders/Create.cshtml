@@ -1,0 +1,147 @@
+﻿@model Soqia_Application.Models.Order
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+
+<form asp-action="Create" method="post">
+    <h2>Create Order</h2>
+
+    <div class="form-group">
+        <label asp-for="CustomerId">Customer</label>
+        <select asp-for="CustomerId" class="form-control" asp-items="ViewBag.CustomerId">
+            <option value="">-- Select Customer --</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OrderDate"></label>
+        <input asp-for="OrderDate" type="date" class="form-control" />
+        <span asp-validation-for="OrderDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Status"></label>
+        <input asp-for="Status" class="form-control" />
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DriverId">Driver</label>
+        <select asp-for="DriverId" class="form-control" asp-items="ViewBag.DriverId">
+            <option value="">-- Select Driver --</option>
+        </select>
+        <span asp-validation-for="DriverId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e1f5fe, #f9fbe7);
+        font-family: 'Cairo', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    form {
+        background-color: #ffffff;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 2.5rem 2rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.12);
+        border: 1px solid #dee2e6;
+        animation: fadeInUp 0.5s ease-in-out;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 2rem;
+        background: linear-gradient(to right, #0d6efd, #00b4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1px;
+    }
+
+    .form-group {
+        margin-bottom: 1.4rem;
+    }
+
+    label {
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 0.4rem;
+        display: inline-block;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        border: 1.5px solid #d0e6ff;
+        background-color: #f8fcff;
+        transition: all 0.25s ease;
+    }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            background-color: #ffffff;
+            box-shadow: 0 0 6px rgba(13, 110, 253, 0.15);
+            outline: none;
+        }
+
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l6 7 6-7z' fill='%230d6efd'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 0.8rem;
+        padding-right: 2.5rem;
+        cursor: pointer;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 0.2rem;
+    }
+
+    .btn-primary {
+        display: block;
+        margin: 1.5rem auto 0;
+        padding: 0.65rem 2.2rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #0d6efd, #00b4ff);
+        color: #fff;
+        box-shadow: 0 5px 16px rgba(0, 123, 255, 0.25);
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #004bbd, #00aaff);
+            transform: scale(1.04);
+        }
+
+</style>
+
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

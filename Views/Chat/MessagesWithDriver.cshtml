@@ -1,0 +1,26 @@
+﻿@model List<ChatMessage>
+@{
+    ViewData["Title"] = "Chat with " + ViewBag.Receiver;
+}
+
+<div class="container my-4">
+    <h3 class="mb-4 text-center text-primary fw-bold">Chat with @ViewBag.Receiver</h3>
+
+    <div class="card shadow rounded" style="max-height: 450px; overflow-y: auto; background: #f0f8ff;">
+        <div class="card-body">
+            @foreach (var msg in Model)
+            {
+                bool isSender = msg.Sender == ViewBag.CurrentUser;
+                <div class="mb-3 d-flex @(isSender ? "justify-content-end" : "justify-content-start")">
+                    <div class="p-3 rounded shadow-sm" style="max-width: 70%; background: @(isSender ? "#a8e063" : "#56ab2f"); color: white;">
+                        <strong>@msg.Sender</strong><br />
+                        @msg.Message
+                        <div class="text-end mt-1" style="font-size: 0.8rem; opacity: 0.7;">
+                            @msg.SentAt.ToShortTimeString()
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

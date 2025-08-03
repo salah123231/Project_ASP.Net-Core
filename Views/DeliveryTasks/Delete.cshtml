@@ -1,0 +1,22 @@
+﻿@model Soqia_Application.Models.DeliveryTask
+
+@{
+    ViewData["Title"] = "Delete Delivery Task";
+}
+
+<h1>Confirm Delete</h1>
+
+<p>Are you sure you want to delete this delivery task?</p>
+
+<div>
+    <strong>Order:</strong> @Model.Order?.Id<br />
+    <strong>Driver:</strong> @Model.Driver?.Name<br />
+    <strong>Delivery Date:</strong> @Model.DeliveryDate.ToShortDateString()<br />
+    <strong>Status:</strong> @Model.Status
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

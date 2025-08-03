@@ -1,0 +1,17 @@
+﻿@model Soqia_Application.Models.DeliveryTask
+
+@{
+    ViewData["Title"] = "Delivery Task Details";
+}
+
+<h1>Delivery Task Details</h1>
+
+<div>
+    <strong>Order:</strong> @Model.Order?.Id<br />
+    <strong>Driver:</strong> @Model.Driver?.Name<br />
+    <strong>Delivery Date:</strong> @Model.DeliveryDate.ToShortDateString()<br />
+    <strong>Status:</strong> @Model.Status
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

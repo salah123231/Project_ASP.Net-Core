@@ -1,0 +1,194 @@
+﻿@model Soqia_Application.Models.Customer
+
+@{
+    ViewData["Title"] = "Edit Customer";
+}
+
+<section class="form-section d-flex justify-content-center align-items-center py-5">
+        <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+            <h2 class="text-center mb-4 fw-bold form-title">Edit Customer</h2>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-4 position-relative">
+                <label asp-for="Name" class="form-label fw-semibold">Name</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-person-fill text-primary"></i></span>
+                    <input asp-for="Name" class="form-control form-control-lg rounded-end" required />
+                </div>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4 position-relative">
+                <label asp-for="Phone" class="form-label fw-semibold">Phone</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone-fill text-primary"></i></span>
+                    <input asp-for="Phone" class="form-control form-control-lg rounded-end" required />
+                </div>
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4 position-relative">
+                <label asp-for="Address" class="form-label fw-semibold">Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt-fill text-primary"></i></span>
+                    <input asp-for="Address" class="form-control form-control-lg rounded-end" required />
+                </div>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-5 position-relative">
+                <label asp-for="AreaId" class="form-label fw-semibold">Area</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-map-fill text-primary"></i></span>
+                    <select asp-for="AreaId" class="form-select form-select-lg rounded-end" asp-items="ViewBag.AreaId" required>
+                        <option value="">-- Select Area --</option>
+                    </select>
+                </div>
+                <span asp-validation-for="AreaId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-modern btn-lg w-100 shadow-sm fw-bold mb-3">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-lg w-100 rounded-input">Back to List</a>
+        </form>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, #f7f8fc, #e0e7ff);
+        font-family: 'Cairo', sans-serif;
+    }
+
+    .form-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+    }
+
+    form {
+        background-color: #fff;
+        max-width: 700px;
+        width: 100%;
+        padding: 3rem 2.5rem;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(110, 87, 224, 0.25);
+        animation: fadeInUp 0.6s ease-in-out;
+    }
+
+    .form-title {
+        font-size: 2.3rem;
+        font-weight: 800;
+        text-align: center;
+        color: #5e4bde;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+        .form-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: #b6a0f7;
+            display: block;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+    .form-label {
+        color: #4535aa;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group {
+        background-color: #f2f4ff;
+        border-radius: 1rem;
+        overflow: hidden;
+        border: 1px solid #d6d9f5;
+    }
+
+    .input-group-text {
+        background-color: transparent;
+        border: none;
+        color: #6e57e0;
+        font-size: 1.3rem;
+        padding-left: 1rem;
+    }
+
+    .form-control,
+    .form-select {
+        border: none;
+        background-color: transparent;
+        font-size: 1.1rem;
+        padding: 0.75rem 1rem;
+        border-left: 1px solid #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: none;
+            border-color: #6e57e0;
+        }
+
+    .btn-modern {
+        background: linear-gradient(45deg, #6e57e0, #b6a0f7);
+        color: white;
+        border-radius: 1rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 18px rgba(110, 87, 224, 0.35);
+    }
+
+        .btn-modern:hover {
+            background: linear-gradient(45deg, #b6a0f7, #6e57e0);
+            box-shadow: 0 8px 22px rgba(110, 87, 224, 0.5);
+        }
+
+    .btn-outline-secondary {
+        border-radius: 1rem;
+        border: 2px solid #a89ff7;
+        color: #6e57e0;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(110, 87, 224, 0.2);
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #6e57e0;
+            color: white;
+            border-color: #6e57e0;
+            box-shadow: 0 6px 16px rgba(110, 87, 224, 0.35);
+        }
+
+    .text-danger {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-top: 0.4rem;
+        display: block;
+    }
+</style>
+

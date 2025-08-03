@@ -1,0 +1,241 @@
+﻿@model Soqia_Application.Models.Customer
+
+@{
+    ViewData["Title"] = "Create Customer";
+}
+
+<section class="form-section d-flex justify-content-center align-items-center py-5">
+    <form asp-action="Create" method="post" novalidate class="form-container needs-validation">
+        <h2>Create Customer</h2>
+
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <div class="input-with-icon">
+                <i class="bi bi-person-fill"></i>
+                <input asp-for="Name" class="form-control" placeholder="Enter customer name" required />
+            </div>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Phone">Phone</label>
+            <div class="input-with-icon">
+                <i class="bi bi-telephone-fill"></i>
+                <input asp-for="Phone" class="form-control" placeholder="Enter phone number" required />
+            </div>
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address">Address</label>
+            <div class="input-with-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+                <input asp-for="Address" class="form-control" placeholder="Enter address" required />
+            </div>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="AreaId">Area</label>
+            <div class="input-with-icon">
+                <i class="bi bi-globe"></i>
+                <select asp-for="AreaId" class="form-control" asp-items="ViewBag.AreaId" required>
+                    <option value="">-- Select Area --</option>
+                </select>
+            </div>
+            <span asp-validation-for="AreaId" class="text-danger"></span>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i> Create
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle me-2"></i> Back to List
+            </a>
+        </div>
+    </form>
+</section>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0f3ff, #f9fcff);
+        font-family: 'Cairo', sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        color: #333;
+    }
+
+    .form-section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem 2rem;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .form-container {
+        background: #fff;
+        width: 100%;
+        max-width: 700px;
+        padding: 3.5rem 4rem;
+        border-radius: 28px;
+        box-shadow: 0 8px 16px rgba(13, 110, 253, 0.15), 0 25px 50px rgba(0, 123, 255, 0.10);
+        border: 1px solid #c9e0ff;
+        transition: all 0.4s ease;
+    }
+
+        .form-container:hover {
+            box-shadow: 0 12px 20px rgba(13, 110, 253, 0.25), 0 40px 60px rgba(0, 123, 255, 0.15);
+        }
+
+    h2 {
+        font-size: 3rem;
+        font-weight: 900;
+        text-align: center;
+        margin-bottom: 3rem;
+        background: linear-gradient(90deg, #0d6efd, #00bfff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 2px;
+        user-select: none;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 2.5rem;
+    }
+
+    label {
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 0.7rem;
+        font-size: 1.2rem;
+        display: block;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+        label:hover {
+            color: #0056b3;
+        }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+        .input-with-icon i {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+            color: #0d6efd;
+            transition: color 0.3s ease;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 0.85rem 1rem 0.85rem 3.8rem;
+        border-radius: 20px;
+        border: 2.5px solid #c2dafc;
+        background-color: #f4faff;
+        font-size: 1.1rem;
+        color: #0b0b0b;
+        box-shadow: inset 0 1px 4px rgba(0, 123, 255, 0.05);
+        transition: all 0.4s ease;
+        outline-offset: 3px;
+    }
+
+        .form-control::placeholder {
+            color: #94b9ff;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(13, 110, 253, 0.4), inset 0 0 8px rgba(0, 123, 255, 0.2);
+            color: #0056b3;
+        }
+
+            .form-control:focus + i,
+            .input-with-icon:hover i {
+                color: #0056b3;
+            }
+
+    select.form-control {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%227%22%20viewBox%3D%220%200%2010%207%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%207%205-7z%22%20fill%3D%22%230d6efd%22/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.2rem center;
+        background-size: 1rem;
+        padding-right: 3rem;
+        cursor: pointer;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.95rem;
+        margin-top: 0.4rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    .text-center.mt-4 {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        font-weight: 800;
+        padding: 0.8rem 3.2rem;
+        border-radius: 50px;
+        font-size: 1.15rem;
+        transition: all 0.35s ease;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(13, 110, 253, 0.25);
+        user-select: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #00b4ff);
+        color: #fff;
+        text-shadow: 0 0 5px rgba(0, 180, 255, 0.8);
+    }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: linear-gradient(45deg, #0048b8, #0099cc);
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.5);
+            transform: scale(1.07);
+            outline: none;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(108, 117, 125, 0.35);
+    }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background-color: #545b62;
+            box-shadow: 0 8px 24px rgba(84, 91, 98, 0.45);
+            transform: scale(1.05);
+            outline: none;
+        }
+
+</style>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

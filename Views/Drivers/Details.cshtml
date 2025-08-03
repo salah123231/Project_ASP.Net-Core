@@ -1,0 +1,11 @@
+﻿@model Soqia_Application.Models.Driver
+
+<h1>Driver Details</h1>
+
+<div>
+    <strong>Name:</strong> @Model.Name <br />
+    <strong>Phone:</strong> @Model.PhoneNumber
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
